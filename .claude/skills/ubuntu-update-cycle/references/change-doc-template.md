@@ -15,9 +15,11 @@ All records sit directly in the year folders; there are no month subfolders.
 
 **The Drive connector available here is read/create only** — no edit, update, delete,
 or trash tool. Get a doc right before creating it; if you need to fix one after the
-fact, you have to recreate it and ask Nic to trash the old one (or drive the browser
-to trash it yourself). This is exactly why the sequence-number check below is not
-optional — a wrong `-NNN` means a duplicate you can't clean up yourself.
+fact, you have to file a corrected record that says what it replaces. **Nic does not
+trash documents** (2026-11-23), so the superseded one stays in the folder for good: never
+ask Nic to trash it. That's why the sequence-number check below and the proofing in the
+`change-management` skill are not optional. Every mistake becomes a permanent extra
+record.
 
 ## Find the next sequence number — always, before creating anything
 

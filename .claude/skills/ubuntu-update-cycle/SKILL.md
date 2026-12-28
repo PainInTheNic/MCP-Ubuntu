@@ -32,6 +32,14 @@ it entirely and mention the skip in your report.
 
 ### 1. Check
 
+**Take the monitoring baseline for the home hosts now, before any install.** The View
+change doc must show it (the `change-management` skill's verification rule): Prometheus
+`up{site="view",role=~"web|media|db"}` and `node_uname_info` from `192.168.0.253:30104`,
+and a Loki error-line count for hosts plex, portal and postgresql over the previous
+~30 minutes from `192.168.0.253:3100`, along with a total line count that proves the
+query returns data. Note the time. On 2026-11-22 this was skipped, the doc claimed it
+anyway, and a corrected record had to be filed.
+
 Call `ubuntu_check_updates` on all four servers with **`refresh_cache: true`** (Rex after
 its link check). Nic's standing preference is a fresh `apt-get update` every time, not a
 cached read — a stale cache can under-report what's actually pending. Checking is
@@ -193,10 +201,12 @@ Write the doc following the standard 5-section template in
 `references/change-doc-template.md`, using an actual timestamp pulled from one of the
 servers (`date '+%Y-%m-%d %H:%M %Z'`) for the footer rather than guessing.
 
-If you catch a mistake in a doc you just created (wrong sequence number, wrong content)
-and need to fix it, recreate it correctly — the Drive connector here is read/create
-only, it can't edit or delete. Tell Nic which one to trash, or drive the browser to
-trash it yourself if he'd rather not do it manually.
+**Proof before creating** (Nic, 2026-11-23): every claim in the doc must come from a
+check that has already run in this session (see the `change-management` skill, step 5).
+If you still catch a mistake after creating, file a corrected record with the next
+number that says which one it replaces. **Nic does not trash documents:** never ask Nic
+to trash the old one, and don't trash it yourself unless Nic explicitly asks. It stays
+as a permanent superseded record, which is why getting it right the first time matters.
 
 ### 9. Report back concisely
 

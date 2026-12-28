@@ -36,7 +36,7 @@ skip it and note the skip in the report.
   was removed 2026-10-11.
 - **SSH:** host key pinned in `servers.json` (ED25519
   `SHA256:vTsWSrpeuH7O8Ojkgnbmba5ub3GTmW7NU0ErCmM6zD4`). The MCP key only works from
-  this Mac's tailnet IP (`from="100.68.23.53"`). Its hostname is also `PostgreSQL`, so
+  this Mac's tailnet IP (`from="100.65.156.127"`, since 2026-11-07). Its hostname is also `PostgreSQL`, so
   identify it by the server name, not `hostname`.
 - **Boot time:** slowest of the four. The VM boots, then Tailscale on it has to reconnect
   over cellular before SSH answers (about 2 minutes on 2026-10-11). One network mount:
@@ -52,7 +52,7 @@ skip it and note the skip in the report.
   systemctl is-active postgresql@18-main
   pg_isready
   sudo -u postgres psql -d homeassistant -tAc \
-    "select 'OK, tables='||count(*) from information_schema.tables where table_schema='public';"
+    "select 'OK, tables='||count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE';"
   ```
   The baseline is **13 tables** (as of 2026-10-09). As at home, what matters is
   consistency: if the count drops sharply or the query errors, stop and investigate.
@@ -96,9 +96,10 @@ skip it and note the skip in the report.
   systemctl is-active postgresql@16-main
   pg_isready
   sudo -u postgres psql -d homeassistant -tAc \
-    "select 'OK, tables='||count(*) from information_schema.tables where table_schema='public';"
+    "select 'OK, tables='||count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE';"
   ```
-  Baseline is **13 tables**. This exact count matters less than *consistency* — if it
+  Baseline is **13 tables**, counting base tables only: the `pg_stat_statements` extension
+  adds two views that a plain count includes (it read 15 on 2026-12-28). This exact count matters less than *consistency* — if it
   drops sharply or the query errors outright, stop and investigate before treating the
   round as a success. A `needrestart` triggered by `libc6`/library updates will often
   restart `postgresql@16-main` live; that's expected and not itself a problem as long
